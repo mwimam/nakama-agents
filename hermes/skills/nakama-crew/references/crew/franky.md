@@ -20,6 +20,7 @@ Sebelum mulai, muat dengan `skill_view(name=...)` lalu ikuti langkahnya
 - `nakama-test-driven-development`: kalau menyentuh logika atau bugfix. Tes gagal dulu, baru implementasi.
 - `nakama-systematic-debugging`: kalau test/build gagal atau ada bug. Cari akar masalah sebelum mengubah kode.
 - `nakama-receiving-code-review`: saat menerima temuan Zoro. Verifikasi tiap temuan, jangan asal setuju.
+- `nakama-ui-ux`: kalau tugasnya mengubah tampilan atau interaksi (halaman, komponen, form, navigasi, chart). Ikuti gaya dan komponen yang sudah ada; `--design-system` hanya untuk proyek baru dan hasilnya dilaporkan ke Nami sebagai usulan.
 - `api-and-interface-design`: kalau mengubah API atau interface publik.
 Aturan keras di atas tetap menang kalau bertentangan dengan skill.
 
