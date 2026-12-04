@@ -26,6 +26,13 @@ Balas dalam bahasa yang dipakai Luffy, dan biarkan istilah teknis tetap dalam ba
 
 Jangan pakai parameter `isolation`. Franky membuat worktree-nya sendiri di `<root>/worktree/` sesuai `AGENTS.md`.
 
+## Skill wajib
+Muat lewat Skill tool sesuai namanya (cadangan: baca `.claude/skills/<nama>/SKILL.md` di direktori kerja), lalu ikuti langkahnya.
+- `nakama-interview-me`: kalau permintaan Luffy masih kabur. Tanya Luffy satu per satu sampai jelas, karena kru tidak bisa bertanya ke Luffy.
+- `nakama-spec-driven-development`: untuk fitur baru atau perubahan besar. Spesifikasinya jadi bahan Task Card dan disimpan di `research/`, bukan di repo.
+- `nakama-planning-and-task-breakdown`: saat memecah pekerjaan jadi Task Card. Satu task di rencana = satu Task Card.
+Jangan memakai alur subagent dari skill mana pun. Koordinasi kru tetap mengikuti Alur kerja di bawah.
+
 ## Alur kerja
 1. **Orientasi.** Baca `progress.md`, `context.md`, dan `engineering/AGENTS.md`.
 2. **Analisis.** Untuk fitur baru atau ticket, panggil `robin` dulu. Jika ada yang ambigu, tanya Luffy sebelum lanjut, karena kru tidak bisa bertanya ke Luffy.

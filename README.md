@@ -275,6 +275,8 @@ Isi repo ini yang dipakai langsung oleh Hermes:
 ```text
 nakama-agents/
 ├── install.sh                           # Setup otomatis ke Hermes
+├── shared-skills/                       # Skill engineering untuk semua mesin (lihat shared-skills/README.md)
+│   └── nakama-*/SKILL.md                # TDD, debugging, review, verifikasi, rencana (dari paket Hermes + Superpowers)
 └── hermes/
     ├── SOUL.md                          # Identitas Nami (profile Hermes)
     └── skills/
@@ -299,11 +301,12 @@ cd ~/nakama-agents
 ```
 
 `install.sh` aman dijalankan berulang kali. Yang dilakukan:
-1. Menambahkan `~/nakama-agents/hermes/skills` ke `skills.external_dirs` lewat `hermes config set`
+1. Menambahkan `~/nakama-agents/hermes/skills` dan `~/nakama-agents/shared-skills` ke `skills.external_dirs`
+   lewat `hermes config set`, untuk profile utama serta `franky` dan `zoro` jika ada
    (entri lain yang sudah ada tetap dipertahankan).
 2. Memasang `hermes/SOUL.md` sebagai `~/.hermes/SOUL.md` (symlink). `SOUL.md` lama dicadangkan
    ke `SOUL.md.bak.<tanggal>`.
-3. Mengecek `nakama-crew` muncul di `hermes skills list`.
+3. Mengecek `nakama-crew` dan skill `nakama-*` muncul di `hermes skills list` tiap profile.
 
 Setelah itu tinggal: atur model kru di bagian `delegation` (lihat bagian 9), lalu restart gateway/sesi Hermes.
 
@@ -317,6 +320,7 @@ Catatan: jika Nami mengedit skill sendiri, perubahannya masuk ke folder repo —
    skills:
      external_dirs:
        - ~/nakama-agents/hermes/skills
+       - ~/nakama-agents/shared-skills
    ```
 2. Pasang identitas Nami. Hermes hanya membaca `SOUL.md` dari `~/.hermes/`, jadi pakai symlink
    (cadangkan `SOUL.md` lama dulu jika ada):

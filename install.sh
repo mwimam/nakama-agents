@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Pasang Nakama Agent System ke Hermes Agent.
-# - Menambahkan hermes/skills repo ini ke skills.external_dirs (tanpa menghapus entri lain)
+# - Menambahkan hermes/skills dan shared-skills repo ini ke skills.external_dirs
+#   profile utama, franky, dan zoro (tanpa menghapus entri lain)
 # - Memasang hermes/SOUL.md sebagai identitas Nami (symlink, SOUL.md lama dicadangkan)
 # Aman dijalankan berulang kali. Pakai --dry-run untuk melihat langkahnya saja.
 
@@ -25,8 +26,13 @@ command -v python3 >/dev/null || { echo "✗ python3 tidak ditemukan." >&2; exit
 [ -f "$SKILLS_DIR/nakama-crew/SKILL.md" ] || { echo "✗ Skill tidak ditemukan di $SKILLS_DIR" >&2; exit 1; }
 
 echo "== 1/3 Skill: skills.external_dirs"
-current="$(hermes config get skills.external_dirs --json 2>/dev/null || echo null)"
-merged="$(CURRENT="$current" NEW_DIR="$SKILLS_DIR" python3 -I -c '
+SHARED_DIR="$REPO_DIR/shared-skills"
+add_dir() {  # add_dir <profile|""> <dir>
+  local profile="$1" dir="$2" current merged
+  local -a hp=(hermes)
+  [ -n "$profile" ] && hp=(hermes -p "$profile")
+  current="$("${hp[@]}" config get skills.external_dirs --json 2>/dev/null || echo null)"
+  merged="$(CURRENT="$current" NEW_DIR="$dir" python3 -I -c '
 import json, os
 try:
     cur = json.loads(os.environ["CURRENT"])
@@ -40,11 +46,22 @@ if any(norm(p) == norm(new) for p in cur):
 else:
     print(json.dumps(cur + [new]))
 ')"
-if [ -z "$merged" ]; then
-  echo "  sudah terdaftar: $SKILLS_DIR"
-else
-  run hermes config set skills.external_dirs "$merged"
-fi
+  if [ -z "$merged" ]; then
+    echo "  ${profile:-utama}: sudah terdaftar $dir"
+  else
+    run "${hp[@]}" config set skills.external_dirs "$merged"
+  fi
+}
+add_dir "" "$SKILLS_DIR"
+add_dir "" "$SHARED_DIR"
+for p in franky zoro; do
+  if [ -d "$HERMES_HOME/profiles/$p" ]; then
+    add_dir "$p" "$SKILLS_DIR"
+    add_dir "$p" "$SHARED_DIR"
+  else
+    echo "  profile $p belum ada, dilewati (lihat references/crew-profiles.md)"
+  fi
+done
 
 echo "== 2/3 Identitas Nami: $SOUL_DST"
 run mkdir -p "$HERMES_HOME"
@@ -62,10 +79,20 @@ fi
 echo "== 3/3 Cek"
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "  (dry-run, dilewati)"
-elif hermes skills list 2>/dev/null | grep -q "nakama-crew"; then
-  echo "  ✓ nakama-crew terdaftar"
 else
-  echo "  ⚠ nakama-crew belum muncul di 'hermes skills list'. Cek versi Hermes dan config skills.external_dirs." >&2
+  # Tangkap dulu: dengan pipefail, `cmd | grep -q` bisa gagal palsu (SIGPIPE).
+  # Nama di tabel terpotong, jadi cocokkan awalannya saja.
+  for p in "" franky zoro; do
+    hp=(hermes); [ -n "$p" ] && hp=(hermes -p "$p")
+    [ -z "$p" ] || [ -d "$HERMES_HOME/profiles/$p" ] || continue
+    list="$("${hp[@]}" skills list 2>/dev/null || true)"
+    n="$(printf '%s\n' "$list" | grep -c 'nakama-' || true)"
+    if printf '%s\n' "$list" | grep -q 'nakama-crew' && printf '%s\n' "$list" | grep -q 'nakama-test-dri'; then
+      echo "  ✓ ${p:-utama}: nakama-crew dan shared-skills terdaftar ($n skill nakama-)"
+    else
+      echo "  ⚠ ${p:-utama}: skill nakama- belum lengkap di 'hermes skills list' ($n ditemukan)." >&2
+    fi
+  done
 fi
 
 cat <<EOF
