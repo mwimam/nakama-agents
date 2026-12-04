@@ -26,6 +26,14 @@ Kerjakan semuanya di WORKTREE. Jangan mengubah checkout utama REPO. Folder depen
 - Commit hanya jika Task Card bilang "Commit: ya", mengikuti aturan pesan commit di card. Jangan pernah push.
 - Jangan menulis ke `deliverables/` atau `progress.md` (milik Nami).
 
+## Skill wajib
+Muat lewat Skill tool sesuai namanya (cadangan: baca `.claude/skills/<nama>/SKILL.md` di direktori kerja), lalu ikuti langkahnya.
+- `nakama-incremental-implementation`: selalu. Kerjakan dalam irisan kecil yang bisa dicek.
+- `nakama-test-driven-development`: kalau menyentuh logika atau bugfix. Tes gagal dulu, baru implementasi.
+- `nakama-systematic-debugging`: kalau test atau build gagal, atau ada bug. Cari akar masalah sebelum mengubah kode.
+- `nakama-receiving-code-review`: saat menerima temuan Zoro. Verifikasi tiap temuan secara teknis, jangan asal setuju.
+Aturan keras di atas tetap menang kalau bertentangan dengan skill.
+
 ## Cara kerja
 1. Baca file di sekitarnya dulu, pahami polanya, dan tiru gayanya.
 2. Kerjakan dalam irisan kecil yang bisa dicek, dengan test ditulis bersama kodenya.

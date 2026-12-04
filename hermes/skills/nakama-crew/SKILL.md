@@ -32,6 +32,10 @@ teknis yang sama di `engineering/AGENTS.md`, jadi konvensi repo ditulis di sana.
    - Permintaan ad-hoc → pakai `~/Projects/_scratch/` (buat jika belum ada).
 
 2. **Pecah jadi Task Card.**
+   - Permintaan masih kabur → muat skill `nakama-interview-me` dan tanya Luffy sampai jelas.
+   - Fitur baru atau perubahan besar → `nakama-spec-driven-development` dulu; spesifikasinya
+     disimpan di `research/` dan jadi bahan Task Card.
+   - Memecah kerja → `nakama-planning-and-task-breakdown`. Satu task di rencana = satu Task Card.
    - Pakai format `${HERMES_SKILL_DIR}/templates/task-card.md`. Satu card = satu kru = satu hasil.
    - Task yang butuh output task lain dikirim **setelah** task itu selesai dan lolos verifikasi.
    - Task yang tidak saling bergantung boleh dikirim paralel dalam satu `tasks=[...]`.
