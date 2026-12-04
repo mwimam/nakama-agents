@@ -3,6 +3,7 @@
 # - Menambahkan hermes/skills dan shared-skills repo ini ke skills.external_dirs
 #   profile utama, franky, dan zoro (tanpa menghapus entri lain)
 # - Memasang hermes/SOUL.md sebagai identitas Nami (symlink, SOUL.md lama dicadangkan)
+# - Memasang persona Franky dan Zoro sebagai SOUL.md profile masing-masing (symlink)
 # Aman dijalankan berulang kali. Pakai --dry-run untuk melihat langkahnya saja.
 
 set -euo pipefail
@@ -75,6 +76,22 @@ else
   fi
   run ln -s "$SOUL_SRC" "$SOUL_DST"
 fi
+
+echo "== Persona kru: profile franky dan zoro"
+for p in franky zoro; do
+  dst="$HERMES_HOME/profiles/$p/SOUL.md"
+  src="$SKILLS_DIR/nakama-crew/references/crew/$p.md"
+  if [ ! -d "$HERMES_HOME/profiles/$p" ]; then
+    echo "  profile $p belum ada, dilewati"
+  elif [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+    echo "  $p: symlink sudah benar"
+  else
+    if [ -e "$dst" ] || [ -L "$dst" ]; then
+      run mv "$dst" "$dst.bak.$(date +%Y%m%d%H%M%S)"
+    fi
+    run ln -s "$src" "$dst"
+  fi
+done
 
 echo "== 3/3 Cek"
 if [ "$DRY_RUN" -eq 1 ]; then

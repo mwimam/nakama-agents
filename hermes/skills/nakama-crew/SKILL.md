@@ -36,6 +36,7 @@ teknis yang sama di `engineering/AGENTS.md`, jadi konvensi repo ditulis di sana.
    - Fitur baru atau perubahan besar → `nakama-spec-driven-development` dulu; spesifikasinya
      disimpan di `research/` dan jadi bahan Task Card.
    - Memecah kerja → `nakama-planning-and-task-breakdown`. Satu task di rencana = satu Task Card.
+     Jangan buat `tasks/plan.md`/`tasks/todo.md` seperti saran skill; pakai Task Card dan `progress.md`.
    - Pakai format `${HERMES_SKILL_DIR}/templates/task-card.md`. Satu card = satu kru = satu hasil.
    - Task yang butuh output task lain dikirim **setelah** task itu selesai dan lolos verifikasi.
    - Task yang tidak saling bergantung boleh dikirim paralel dalam satu `tasks=[...]`.

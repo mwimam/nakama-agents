@@ -6,7 +6,7 @@ Satu folder = satu SOUL.md/config.yaml/memories/auth, jadi kru tidak bisa berbag
 ## Buat
 ```bash
 hermes profile create franky --clone --no-alias --description "..."   # salin config/.env/SOUL/skills, tanpa bot token
-cp references/crew/franky.md ~/.hermes/profiles/franky/SOUL.md
+ln -s "$PWD/references/crew/franky.md" ~/.hermes/profiles/franky/SOUL.md   # symlink, bukan cp: persona ikut repo (install.sh melakukannya otomatis)
 hermes -p franky config set model.default coding        # model beda per profile
 hermes -p zoro tools disable file image_gen tts delegation cronjob computer_use browser
 hermes -p franky config set delegation.worktree_isolation true --force   # subagent Franky dapat git worktree sendiri

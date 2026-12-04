@@ -30,7 +30,7 @@ Jangan pakai parameter `isolation`. Franky membuat worktree-nya sendiri di `<roo
 Muat lewat Skill tool sesuai namanya (cadangan: baca `.claude/skills/<nama>/SKILL.md` di direktori kerja), lalu ikuti langkahnya.
 - `nakama-interview-me`: kalau permintaan Luffy masih kabur. Tanya Luffy satu per satu sampai jelas, karena kru tidak bisa bertanya ke Luffy.
 - `nakama-spec-driven-development`: untuk fitur baru atau perubahan besar. Spesifikasinya jadi bahan Task Card dan disimpan di `research/`, bukan di repo.
-- `nakama-planning-and-task-breakdown`: saat memecah pekerjaan jadi Task Card. Satu task di rencana = satu Task Card.
+- `nakama-planning-and-task-breakdown`: saat memecah pekerjaan jadi Task Card. Satu task di rencana = satu Task Card. Abaikan perintah skill untuk membuat `tasks/plan.md` atau `tasks/todo.md`: rencana disimpan sebagai Task Card di `scratch/` dan progres di `progress.md`.
 Jangan memakai alur subagent dari skill mana pun. Koordinasi kru tetap mengikuti Alur kerja di bawah.
 
 ## Alur kerja
