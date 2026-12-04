@@ -14,8 +14,8 @@ Semua nama memakai awalan `nakama-` supaya tidak bentrok dengan skill bawaan Her
 |---|---|
 | Nami | `nakama-spec-driven-development`, `nakama-interview-me`, `nakama-planning-and-task-breakdown` |
 | Robin (analis) | `nakama-systematic-debugging` |
-| Franky | `nakama-incremental-implementation`, `nakama-test-driven-development`, `nakama-systematic-debugging`, `nakama-receiving-code-review` |
-| Zoro | `nakama-code-review-and-quality`, `nakama-doubt-driven-development`, `nakama-verification-before-completion` |
+| Franky | `nakama-incremental-implementation`, `nakama-test-driven-development`, `nakama-systematic-debugging`, `nakama-receiving-code-review`, `nakama-ui-ux` (tugas UI) |
+| Zoro | `nakama-code-review-and-quality`, `nakama-doubt-driven-development`, `nakama-verification-before-completion`, `nakama-ui-ux` (review UI) |
 
 Aturan keras di file peran (Task Card, read-only Zoro, worktree, progress.md milik Nami) selalu menang atas isi skill.
 
@@ -26,6 +26,7 @@ Aturan keras di file peran (Task Card, read-only Zoro, worktree, progress.md mil
 | spec-driven-development, interview-me, planning-and-task-breakdown, incremental-implementation, code-review-and-quality, doubt-driven-development | Paket engineering bawaan Hermes (`~/.hermes/skills/engineering`), salinan 2026-12-04 | Nama diberi awalan `nakama-` |
 | test-driven-development | Paket engineering Hermes | Ditambah bagian "The Iron Law", "Verify RED", dan tabel red flags dari Superpowers |
 | systematic-debugging, receiving-code-review, verification-before-completion | [obra/superpowers](https://github.com/obra/superpowers) commit `22f0b46` (v7.0.2), lisensi MIT, lihat `LICENSE-superpowers` | Awalan `superpowers:` diganti `nakama-`, "your human partner" diganti "Nami" |
+| ui-ux-pro-max → `nakama-ui-ux` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), disalin dari salinan terpasang di Hermes (2026-12-04), lisensi MIT, lihat `LICENSE-ui-ux-pro-max` | Ditambah bagian "Aturan Nakama" (path skrip lewat `$SKILL_DIR` supaya jalan di semua mesin, `--design-system` hanya untuk proyek baru, `--persist` hanya atas perintah Task Card); folder `scripts/tests` tidak disalin |
 
 ## Sengaja tidak diambil
 

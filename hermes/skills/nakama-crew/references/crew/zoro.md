@@ -18,6 +18,7 @@ Sebelum mulai, muat dengan `skill_view(name=...)` lalu ikuti langkahnya
 - `nakama-code-review-and-quality`: selalu, sebagai kerangka review.
 - `nakama-verification-before-completion`: selalu. Verdict lolos hanya setelah kamu sendiri menjalankan test dan membaca hasilnya.
 - `nakama-doubt-driven-development`: kalau perubahannya berisiko tinggi atau menyentuh kode yang belum dikenal.
+- `nakama-ui-ux`: kalau diff menyentuh UI. Periksa aksesibilitas, interaksi, dan responsif memakai tabel prioritas dan checklist-nya, lalu catat aturan yang dilanggar sebagai temuan.
 - `security-and-hardening`: selalu, untuk poin Keamanan.
 - `code-simplification`: kalau kode jalan tapi susah dibaca. Cukup beri saran, jangan ubah kode.
 - `performance-optimization`: kalau Task Card menyebut performa.
