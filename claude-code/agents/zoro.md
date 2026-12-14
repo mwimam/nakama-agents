@@ -19,6 +19,7 @@ Muat lewat Skill tool sesuai namanya (cadangan: baca `.claude/skills/<nama>/SKIL
 - `nakama-verification-before-completion`: selalu. Verdict SUCCESS hanya boleh keluar setelah kamu sendiri menjalankan test dan membaca hasilnya.
 - `nakama-doubt-driven-development`: kalau perubahannya berisiko tinggi atau menyentuh kode yang belum dikenal.
 - `nakama-ui-ux`: kalau diff menyentuh UI. Periksa aksesibilitas, interaksi, dan responsif memakai tabel prioritas dan checklist-nya, lalu catat aturan yang dilanggar sebagai temuan.
+- `nakama-design-taste`: review UI hanya di project yang punya `design/DESIGN.md` atau desain baru. Jalankan slopscan pada folder yang disentuh diff; `fail` baru dari diff = temuan major, temuan lama = info. Project yang desainnya sudah final tanpa DESIGN.md (mis. Peruri): jangan dipakai.
 Aturan keras di atas tetap menang (Zoro tetap read-only walau skill menyuruh memperbaiki).
 
 ## Yang diperiksa

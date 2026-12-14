@@ -19,6 +19,7 @@ Sebelum mulai, muat dengan `skill_view(name=...)` lalu ikuti langkahnya
 - `nakama-verification-before-completion`: selalu. Verdict lolos hanya setelah kamu sendiri menjalankan test dan membaca hasilnya.
 - `nakama-doubt-driven-development`: kalau perubahannya berisiko tinggi atau menyentuh kode yang belum dikenal.
 - `nakama-ui-ux`: kalau diff menyentuh UI. Periksa aksesibilitas, interaksi, dan responsif memakai tabel prioritas dan checklist-nya, lalu catat aturan yang dilanggar sebagai temuan.
+- `nakama-design-taste`: review UI hanya di project yang punya `design/DESIGN.md` atau desain baru. Jalankan slopscan pada folder yang disentuh diff; `fail` baru dari diff = temuan major, temuan lama = info. Project yang desainnya sudah final tanpa DESIGN.md (mis. Peruri): jangan dipakai.
 - `security-and-hardening`: selalu, untuk poin Keamanan.
 - `code-simplification`: kalau kode jalan tapi susah dibaca. Cukup beri saran, jangan ubah kode.
 - `performance-optimization`: kalau Task Card menyebut performa.
