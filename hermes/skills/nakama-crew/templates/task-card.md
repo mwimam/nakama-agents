@@ -3,6 +3,7 @@
 - PROJECT ROOT: ~/Projects/<project>
 - TARGET PATH: ~/Projects/<project>/<dept>/<target>
 - INPUT FILES: <path file yang perlu dibaca, atau "-">
+- DESIGN: <hanya untuk tugas UI di project yang punya design/DESIGN.md atau desain baru: `antislop: during|after` + path DESIGN.md; project berdesain final (mis. Peruri) atau non-UI: ->
 - PROBLEM / OBJECTIVE: <satu tujuan yang jelas dan terukur>
 - CONSTRAINTS:
   - Hanya ubah/tulis file di dalam TARGET PATH
