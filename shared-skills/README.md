@@ -14,8 +14,8 @@ Semua nama memakai awalan `nakama-` supaya tidak bentrok dengan skill bawaan Her
 |---|---|
 | Nami | `nakama-spec-driven-development`, `nakama-interview-me`, `nakama-planning-and-task-breakdown` |
 | Robin (analis) | `nakama-systematic-debugging` |
-| Franky | `nakama-incremental-implementation`, `nakama-test-driven-development`, `nakama-systematic-debugging`, `nakama-receiving-code-review`, `nakama-ui-ux` (tugas UI), `nakama-design-taste` (project dengan `design/DESIGN.md` atau desain baru) |
-| Zoro | `nakama-code-review-and-quality`, `nakama-doubt-driven-development`, `nakama-verification-before-completion`, `nakama-ui-ux` (review UI), `nakama-design-taste` (review UI, project dengan `design/DESIGN.md`) |
+| Franky | `nakama-incremental-implementation`, `nakama-test-driven-development`, `nakama-systematic-debugging`, `nakama-receiving-code-review`, `nakama-ui-ux` (tugas UI), `nakama-antislop*` mode during + `nakama-design-taste` (project dengan `design/DESIGN.md` atau desain baru) |
+| Zoro | `nakama-code-review-and-quality`, `nakama-doubt-driven-development`, `nakama-verification-before-completion`, `nakama-ui-ux` (review UI), `nakama-antislop*` mode after + `nakama-design-taste` (review UI, project dengan `design/DESIGN.md`) |
 
 Aturan keras di file peran (Task Card, read-only Zoro, worktree, progress.md milik Nami) selalu menang atas isi skill.
 
@@ -27,7 +27,8 @@ Aturan keras di file peran (Task Card, read-only Zoro, worktree, progress.md mil
 | test-driven-development | Paket engineering Hermes | Ditambah bagian "The Iron Law", "Verify RED", dan tabel red flags dari Superpowers |
 | systematic-debugging, receiving-code-review, verification-before-completion | [obra/superpowers](https://github.com/obra/superpowers) commit `22f0b46` (v7.0.2), lisensi MIT, lihat `LICENSE-superpowers` | Awalan `superpowers:` diganti `nakama-`, "your human partner" diganti "Nami" |
 | ui-ux-pro-max → `nakama-ui-ux` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), disalin dari salinan terpasang di Hermes (2026-12-04), lisensi MIT, lihat `LICENSE-ui-ux-pro-max` | Ditambah bagian "Aturan Nakama" (path skrip lewat `$SKILL_DIR` supaya jalan di semua mesin, `--design-system` hanya untuk proyek baru, `--persist` hanya atas perintah Task Card); folder `scripts/tests` tidak disalin |
-| auteur → `nakama-design-taste` | [agiwhitelist/auteur](https://github.com/agiwhitelist/auteur) (snapshot 9bca227d, via port Hermes, 2026-12-14), lisensi MIT, lihat `LICENSE-auteur`; format DESIGN.md dari [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Hanya diambil tabel larangan, angka kritis, `references/taste.md` dan `scripts/slopscan.mjs` (tidak diubah); register sinematik, aset, dan QA Playwright tidak disalin. Ditambah aturan kapan berlaku (tidak untuk project yang desainnya sudah final tanpa `design/DESIGN.md`) dan template DESIGN.md gabungan token Google + kontrak gaya auteur |
+| auteur → `nakama-design-taste` | [agiwhitelist/auteur](https://github.com/agiwhitelist/auteur) (snapshot 9bca227d, via port Hermes, 2026-12-14), lisensi MIT, lihat `LICENSE-auteur`; format DESIGN.md dari [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Hanya `scripts/slopscan.mjs` dan `references/taste.md` (tidak diubah), plus template DESIGN.md gabungan token Google + kontrak gaya auteur. Aturan anti-slop diserahkan ke `nakama-antislop`; skill ini memberi arah desain dan pemindai otomatis |
+| anti-slop → `nakama-antislop`, `nakama-antislop-ui`, `-copywriting`, `-human`, `-layoutmobile`, `-code` | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) v4.1.1 (commit 823aa67, 2026-12-14), lisensi MIT, lihat `LICENSE-antislop` | Isi tidak diubah selain nama skill (awalan `nakama-`), catatan cakupan di description, dan bagian "Aturan Nakama": hanya untuk project dengan `design/DESIGN.md` atau desain baru (bukan Peruri), mode dari Task Card (Franky `during`, Zoro `after`), tidak bertanya langsung ke pengguna, tanpa `settings.json`/`npx antislop-ai`. `antislop-pixel` tidak disalin |
 
 ## Sengaja tidak diambil
 

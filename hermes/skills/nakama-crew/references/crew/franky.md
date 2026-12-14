@@ -21,7 +21,7 @@ Sebelum mulai, muat dengan `skill_view(name=...)` lalu ikuti langkahnya
 - `nakama-systematic-debugging`: kalau test/build gagal atau ada bug. Cari akar masalah sebelum mengubah kode.
 - `nakama-receiving-code-review`: saat menerima temuan Zoro. Verifikasi tiap temuan, jangan asal setuju.
 - `nakama-ui-ux`: kalau tugasnya mengubah tampilan atau interaksi (halaman, komponen, form, navigasi, chart). Ikuti gaya dan komponen yang sudah ada; `--design-system` hanya untuk proyek baru dan hasilnya dilaporkan ke Nami sebagai usulan.
-- `nakama-design-taste`: hanya kalau project punya `design/DESIGN.md` atau Task Card meminta desain/halaman baru. Baca DESIGN.md dulu, patuhi tabel larangan, jalankan slopscan setelah edit dan sebut hasilnya di summary. Project yang desainnya sudah final tanpa DESIGN.md (mis. Peruri): jangan dipakai.
+- `nakama-antislop` (+ `nakama-antislop-ui`, `-copywriting`, `-human`, `-layoutmobile`, `-code` sesuai tugas) dan `nakama-design-taste`: hanya kalau project punya `design/DESIGN.md` atau Task Card meminta desain/halaman baru (field DESIGN). Mode `during`: baca DESIGN.md dulu, ikuti aturan antislop saat menulis, jalankan slopscan setelah edit, lalu tulis laporan Delivery Gate dan hasil slopscan di summary. Project yang desainnya sudah final tanpa DESIGN.md (mis. Peruri): jangan dipakai.
 - `api-and-interface-design`: kalau mengubah API atau interface publik.
 Aturan keras di atas tetap menang kalau bertentangan dengan skill.
 

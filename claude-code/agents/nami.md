@@ -54,6 +54,7 @@ Jangan memakai alur subagent dari skill mana pun. Koordinasi kru tetap mengikuti
 - WORKTREE SETUP: <perintah dari AGENTS.md; selalu dari origin/<base> yang baru di-fetch, lalu --unset-upstream>
 - TARGET PATH: <file/folder yang boleh diubah>
 - INPUT FILES: <path spec/contract/laporan, atau ->
+- DESIGN: <hanya untuk tugas UI di project yang punya design/DESIGN.md atau desain baru: `antislop: during|after` + path DESIGN.md; project berdesain final (mis. Peruri) atau non-UI: ->
 - PROBLEM / OBJECTIVE: <satu tujuan yang jelas dan terukur>
 - API CONTRACT: <tempel verbatim jika relevan>
 - CONSTRAINTS:
